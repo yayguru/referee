@@ -1,0 +1,32 @@
+{
+  "name": "referee",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Referee: a deterministic, publicly re-verifiable resolver for pm-AMM prediction markets on Solana.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "build": "node scripts/build-web.mjs",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "e2e:local": "node scripts/run.mjs scripts/e2e-local.mjs",
+    "smoke:devnet": "node scripts/run.mjs scripts/smoke-devnet.mjs",
+    "verify": "node scripts/run.mjs cli/verify.mjs",
+    "keeper:once": "node scripts/run.mjs cli/keeper-once.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "^1.2.2",
+    "@pm-amm/sdk": "^0.2.0",
+    "@solana/web3.js": "^1.99.0",
+    "@solana/spl-token": "^0.4.15",
+    "bs58": "^5.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "wrangler": "^4.0.0"
+  }
+}

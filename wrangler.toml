@@ -1,0 +1,14 @@
+name = "referee"
+main = "worker/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+RPC_URL = "https://api.devnet.solana.com"
+PROGRAM_ID = "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y"
+USDC_MINT = "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ"
+KEEPER_PUBKEY = "2BC8HNHQxz3P9xhd1UP8PAH757ZgboZGvKit6Txm2zDo"
+DEPOSIT_USDC = "50"

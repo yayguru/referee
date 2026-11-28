@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.secrets/
+.dev.vars
+.local/
+.wrangler/
+*.log
+worker/static.generated.js

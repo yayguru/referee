@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Referee: markets that resolve in public</title>
+<meta name="description" content="Prediction markets on Solana (pm-AMM) whose result anyone can re-derive from five public exchanges, in their own browser.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><span class="whistle">◖●◗</span> Referee</div>
+    <nav><a href="#rounds">Rounds</a><a href="#rule">The rule</a><a href="#wallet">Wallet</a><a href="https://github.com/yayguru/referee">Code</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Don't trust the resolver. Check it.</h1>
+    <p>Referee runs short pm-AMM markets on Solana devnet: <em>"Will SOL be at or above $X in 5 minutes?"</em>
+    When a round ends, a keeper posts the result <b>and its evidence in the same transaction</b>.
+    This page then re-computes the result from five public exchanges, in your browser, and tells you if the chain agrees.</p>
+    <div id="status" class="status">connecting…</div>
+  </section>
+
+  <section id="oracle">
+    <h2>Live oracle <small>median of up to five exchanges, open of the current minute</small></h2>
+    <div id="oracle-cards" class="cards"></div>
+  </section>
+
+  <section id="rounds">
+    <h2>Rounds</h2>
+    <div class="open-row">
+      <span>Open a round:</span>
+      <span id="open-buttons"></span>
+      <span id="open-msg" class="muted"></span>
+    </div>
+    <div id="live" class="rounds"></div>
+    <h3>Finished</h3>
+    <div id="done" class="rounds"></div>
+  </section>
+
+  <section id="rule">
+    <h2>The rule, in full</h2>
+    <ol class="rule">
+      <li><b>Price at a minute.</b> Ask Kraken, Coinbase, Bitstamp, OKX and Binance for the <i>open</i> of the one-minute candle that starts at that minute. Drop any venue more than 1.00% from the median. Need at least 3 left, otherwise <b>there is no price and nothing resolves</b>. The price is the median of the rest.</li>
+      <li><b>Strike.</b> The price at the last completed minute before the round opened (at most 240 s before the market starts), rounded to 4 decimals. It is written into the market name, so it cannot be changed later.</li>
+      <li><b>Result.</b> The price at the first minute boundary at or after the market's end, read once that minute is over. <b>UP</b> if it is ≥ strike, otherwise <b>DOWN</b>.</li>
+      <li><b>Evidence.</b> The keeper's <code>resolveMarket</code> transaction carries a Memo with the strike, the end minute, the median, every venue's price and a hash. A mismatch between memo, chain and exchanges turns the badge red.</li>
+    </ol>
+    <p class="muted">The same code (<code>core/</code>) runs in the keeper, in this page and in the command line verifier. Exchange calls go through this site's allow-listed proxy only because most exchanges send no CORS headers; <code>npm run verify</code> calls them directly.</p>
+  </section>
+
+  <section id="wallet">
+    <h2>Your devnet wallet</h2>
+    <div id="wallet-box" class="muted">creating…</div>
+  </section>
+</main>
+<footer class="wrap muted">Referee · devnet only · play money · MIT · built on the pm-AMM program by Combinator Predict</footer>
+<script src="/app.js" type="module"></script>
+</body>
+</html>
