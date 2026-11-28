@@ -54,7 +54,7 @@ npm run verify -- <market address>
 
 ## What the verifier caught while building it
 
-The first version read the candle of the minute that was still running. A round it created showed a strike of `70.4985` (median of four venues, one had not traded yet); a minute later the same rule gave `70.4900` (median of five). The page turned that round red by itself. The fix is in the rule above: only completed minutes are used, for the strike and for the result. The red round is still in the local test run's history; it is the reason the rule says "read it after that minute is over".
+The first version read the candle of the minute that was still running. A round it created showed a strike of `70.4985` (median of four venues, one had not traded yet); a minute later the same rule gave `70.4900` (median of five). The page turned that round red by itself. The fix is in the rule above: only completed minutes are used, for the strike and for the result.
 
 ## Run it yourself
 
