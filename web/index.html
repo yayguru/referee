@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Referee: markets that resolve in public</title>
-<meta name="description" content="Prediction markets on Solana (pm-AMM) whose result anyone can re-derive from five public exchanges, in their own browser.">
+<meta name="description" content="Prediction markets on Solana (pm-AMM) whose result anyone can re-derive from six public exchanges, in their own browser.">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -19,12 +19,12 @@
     <h1>Don't trust the resolver. Check it.</h1>
     <p>Referee runs short pm-AMM markets on Solana devnet: <em>"Will SOL be at or above $X in 5 minutes?"</em>
     When a round ends, a keeper posts the result <b>and its evidence in the same transaction</b>.
-    This page then re-computes the result from five public exchanges, in your browser, and tells you if the chain agrees.</p>
+    This page then re-computes the result from six public exchanges, in your browser, and tells you if the chain agrees.</p>
     <div id="status" class="status">connecting…</div>
   </section>
 
   <section id="oracle">
-    <h2>Live oracle <small>median of up to five exchanges, open of the current minute</small></h2>
+    <h2>Live oracle <small>median of up to six exchanges, open of the current minute</small></h2>
     <div id="oracle-cards" class="cards"></div>
   </section>
 
@@ -43,10 +43,10 @@
   <section id="rule">
     <h2>The rule, in full</h2>
     <ol class="rule">
-      <li><b>Price at a minute.</b> Ask Kraken, Coinbase, Bitstamp, OKX and Binance for the <i>open</i> of the one-minute candle that starts at that minute. Drop any venue more than 1.00% from the median. Need at least 3 left, otherwise <b>there is no price and nothing resolves</b>. The price is the median of the rest.</li>
+      <li><b>Price at a minute.</b> Ask Kraken, Coinbase, Bitstamp, KuCoin, Gate and Crypto.com for the <i>open</i> of the one-minute candle that starts at that minute. Drop any venue more than 1.00% from the median. Need at least 3 left, otherwise <b>there is no price and nothing resolves</b>. The price is the median of the rest.</li>
       <li><b>Strike.</b> The price at the last completed minute before the round opened (at most 240 s before the market starts), rounded to 4 decimals. It is written into the market name, so it cannot be changed later.</li>
       <li><b>Result.</b> The price at the first minute boundary at or after the market's end, read once that minute is over. <b>UP</b> if it is ≥ strike, otherwise <b>DOWN</b>.</li>
-      <li><b>Evidence.</b> The keeper's <code>resolveMarket</code> transaction carries a Memo with the strike, the end minute, the median, every venue's price and a hash. A mismatch between memo, chain and exchanges turns the badge red.</li>
+      <li><b>Evidence.</b> The keeper's <code>resolveMarket</code> transaction carries a Memo with the strike, the end minute, the median, every venue's price and a hash. The checker audits that evidence: every price in the memo that it can reach must match that exchange exactly, at least three must re-check, the outcome must also hold using only the prices it confirmed itself, and exchanges the memo left out must not be able to change the result. A contradiction turns the badge red; anything it cannot confirm stays grey, never green.</li>
     </ol>
     <p class="muted">The same code (<code>core/</code>) runs in the keeper, in this page and in the command line verifier. Exchange calls go through this site's allow-listed proxy only because most exchanges send no CORS headers; <code>npm run verify</code> calls them directly.</p>
   </section>

@@ -203,6 +203,7 @@ async function boot() {
   S.client = PmAmmClient.fromProvider(new AnchorProvider(conn, signerWallet(S.wallet), { commitment: "confirmed" }), programId, mint);
   const k = await S.chain.balances().catch(() => null);
   $("status").innerHTML = `Solana devnet · keeper <a href="${explorer("address", S.status.authority ?? "")}" target="_blank">${S.status.authority ? short(S.status.authority) : "n/a"}</a>${k ? ` · ${k.sol.toFixed(2)} SOL, ${k.usdc.toFixed(0)} mUSDC` : ""} · program <a href="${explorer("address", S.status.programId)}" target="_blank">${short(S.status.programId)}</a>`;
+  if (S.status.writable && S.status.keeperRpc && !S.status.keeperRpc.ok) $("status").insertAdjacentHTML("afterend", `<div class="status warn">The keeper cannot reach its Solana RPC from Cloudflare (${esc(S.status.keeperRpc.error)}). It needs an RPC_URL that accepts Cloudflare; until then rounds are not opened or resolved by this deployment. Everything below is read straight from the chain by your browser, and <code>npm run keeper:once</code> resolves rounds from any machine.</div>`);
   if (S.status.writable && k && k.sol < 0.08) $("status").insertAdjacentHTML("afterend", `<div class="status warn">The keeper wallet has ${k.sol.toFixed(3)} SOL, not enough to open new rounds. It tops itself up from the pm-AMM faucet, which drips devnet SOL during the hackathon (1–5 Dec 2026). Verification below works either way.</div>`);
   renderWallet(); renderOpenButtons();
   refreshBalances().catch(() => {});

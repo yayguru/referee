@@ -1,33 +1,33 @@
-16:30:35 1. keeper opens a SOL 5m round from live exchange prices
-16:30:36 created REF1 SOL>=70.4600 @1795883340 5m 9x9gzgBxwhnHAH5xmX3GYBx2rQ8yDdo4AFABfJgouYnf
-16:30:36 ok   round created: REF1 SOL>=70.4600 @1795883340 5m
-16:30:36 ok   asking again does not create a duplicate
-16:30:37 ok   listRounds sees exactly our round
-16:30:37 ok   markets that are not Referee rounds are ignored
-16:30:37 2. two traders bet opposite ways
-16:30:38 alice got 35.256984 UP tokens, bob got 42.932172 DOWN tokens
-16:30:38 ok   both swaps filled
-16:30:38 3. waiting for the round to end and the oracle minute to settle ...
-16:30:48   310s to end, last: "-"
-16:31:48   249s to end, last: "-"
-16:32:48   189s to end, last: "-"
-16:33:48   129s to end, last: "-"
-16:34:49   69s to end, last: "-"
-16:35:49   9s to end, last: "-"
-16:36:49   0s to end, last: "-"
-16:37:21 resolved 9x9gzgBxwhnHAH5xmX3GYBx2rQ8yDdo4AFABfJgouYnf -> no
-16:37:21 ok   keeper resolved: DOWN
-16:37:21 ok   a resolved round is not resolved twice
-16:37:21 4. independent verifier
-16:37:21 ok   evidence memo found in the resolution transaction
-16:37:21    memo: referee/1|SOL|s=1795883340|k=70.4600|e=1795883760|p=70.3870|o=DOWN|v=kraken:70.38,coinbase:70.38,bitstamp:70.387,okx:70.45,binance:70.44|h=81d4278ae8c26188
-16:37:22    [pass] Strike minute is 95s before the market opened (limit 240s).
-16:37:22    [pass] Market runs 321s; its name says 5m (up to 60s extra is allowed).
-16:37:22    [pass] Strike in the name $70.4600; exchanges say $70.4600 (median of 5).
-16:37:22    [pass] End price $70.3870 vs strike $70.4600: rule says DOWN, chain says DOWN.
-16:37:22    [pass] Memo matches the chain and the exchange data.
-16:37:22 ok   verifier says: verified
-16:37:22 5. the winner is paid
-16:37:23 ok   winner claimed 42.940939 mUSDC for a 20 mUSDC bet
-16:37:24 ok   the loser's claim pays nothing
-16:37:24 PASS  asset SOL strike 70.4600 outcome DOWN
+16:41:37 1. keeper opens a SOL 5m round from live exchange prices
+16:41:39 created REF1 SOL>=70.4200 @1795884000 5m 8hB4GYCMYhrbcbRsTLuP3iYyQYSieLTDuTjHc6AaNofy
+16:41:39 ok   round created: REF1 SOL>=70.4200 @1795884000 5m
+16:41:39 ok   asking again does not create a duplicate
+16:41:39 ok   listRounds sees exactly our round
+16:41:40 ok   markets that are not Referee rounds are ignored
+16:41:40 2. two traders bet opposite ways
+16:41:41 alice got 35.256984 UP tokens, bob got 42.940943 DOWN tokens
+16:41:41 ok   both swaps filled
+16:41:41 3. waiting for the round to end and the oracle minute to settle ...
+16:41:51   310s to end, last: "-"
+16:42:51   250s to end, last: "-"
+16:43:51   189s to end, last: "-"
+16:44:51   129s to end, last: "-"
+16:45:51   69s to end, last: "-"
+16:46:52   9s to end, last: "-"
+16:47:52   0s to end, last: "-"
+16:48:14 resolved 8hB4GYCMYhrbcbRsTLuP3iYyQYSieLTDuTjHc6AaNofy -> yes
+16:48:14 ok   keeper resolved: UP
+16:48:14 ok   a resolved round is not resolved twice
+16:48:14 4. independent verifier
+16:48:14 ok   evidence memo found in the resolution transaction
+16:48:14    memo: referee/1|SOL|s=1795884000|k=70.4200|e=1795884420|p=70.5900|o=UP|v=kraken:70.56,coinbase:70.54,bitstamp:70.554,kucoin:70.62,gate:70.62,cryptocom:70.69|h=028ff9aff7d8ab38
+16:48:15    [pass] Strike minute is 98s before the market opened (limit 240s).
+16:48:15    [pass] Market runs 321s; its name says 5m (up to 60s extra is allowed).
+16:48:15    [pass] Strike in the name $70.4200; exchanges say $70.3950 (within 0.50% is fine, the strike is visible before anyone bets).
+16:48:15    [pass] End price $70.5900 (median of 6, 6 re-checked here) vs strike $70.4200: UP; chain says UP.
+16:48:15    [pass] Memo hash is intact and its result matches the chain.
+16:48:15 ok   verifier says: verified
+16:48:15 5. the winner is paid
+16:48:15 ok   winner claimed 35.26196 mUSDC for a 20 mUSDC bet
+16:48:16 ok   the loser's claim pays nothing
+16:48:16 PASS  asset SOL strike 70.4200 outcome UP

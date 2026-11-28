@@ -1,6 +1,6 @@
 import { VENUE_HOSTS } from "./venues.js";
 
-/** getJson for Node and Workers: only talks to the five venue hosts, with a timeout. */
+/** getJson for Node and Workers: only talks to the venue hosts, with a timeout. */
 export function makeGetJson(fetchImpl = globalThis.fetch, { timeoutMs = 8000 } = {}) {
   return async function getJson(url) {
     const host = new URL(url).host;

@@ -2,7 +2,7 @@
 //   GET  /api/status            keeper address, balances, program, limits
 //   GET  /api/rounds            Referee rounds on chain, newest first (cached a few seconds)
 //   GET  /api/evidence?m=<pda>  the memo posted with a resolution (cached forever once found)
-//   GET  /api/venue?u=<url>     allow-listed proxy to the five exchange candle APIs (browsers cannot call most of them)
+//   GET  /api/venue?u=<url>     allow-listed proxy to the exchange candle APIs (browsers cannot call most of them)
 //   POST /api/ensure            {asset, duration}: open a round if none is live. Rate limited.
 //   cron every minute           resolve every round that is ready
 import { Keypair } from "@solana/web3.js";
@@ -56,8 +56,10 @@ async function handle(request, env, ctx) {
   }
 
   if (url.pathname === "/api/status") {
-    const bal = app.writable ? await cached("bal", 15000, () => app.chain.balances()).catch(() => null) : null;
-    return json({ authority: app.chain.authority, writable: app.writable, balances: bal, programId: app.cfg.programId, usdcMint: app.cfg.usdcMint, rpc: app.cfg.rpcUrl, cluster: "devnet", faucet });
+    // Can the keeper reach its RPC from Cloudflare? (api.devnet.solana.com refuses Cloudflare's addresses.)
+    const rpc = await cached("rpc", 60000, () => app.chain.connection.getSlot("confirmed").then(() => ({ ok: true }), (e) => ({ ok: false, error: String(e?.message ?? e).replace(/\s+/g, " ").slice(0, 120) })));
+    const bal = app.writable && rpc.ok ? await cached("bal", 15000, () => app.chain.balances()).catch(() => null) : null;
+    return json({ authority: app.chain.authority, writable: app.writable, keeperRpc: rpc, balances: bal, programId: app.cfg.programId, usdcMint: app.cfg.usdcMint, rpc: app.cfg.rpcUrl, cluster: "devnet", faucet });
   }
 
   if (url.pathname === "/api/rounds") {

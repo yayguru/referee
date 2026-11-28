@@ -65,7 +65,7 @@ test("safety caps: live-round limit, low SOL, low mUSDC, no price", async () => 
   const kd = new Keeper({ chain: day, getJson: f, config: { maxPerDay: 1, maxOpenRounds: 9 } });
   await kd.ensureRound("SOL", "5m", T - 280);
   assert.match((await kd.ensureRound("ETH", "5m", T - 270)).reason, /daily limit/);
-  const dead = fixtureFetcher({ kraken: null, coinbase: null, bitstamp: null, okx: null, binance: null });
+  const dead = fixtureFetcher({ kraken: null, coinbase: null, bitstamp: null, kucoin: null, gate: null, cryptocom: null });
   const c = fakeChain();
   assert.match((await new Keeper({ chain: c, getJson: dead }).ensureRound("SOL", "5m", T - 280)).reason, /no strike price/);
   assert.equal(c.rounds.length, 0);
@@ -93,7 +93,7 @@ test("resolveDue waits for the oracle minute, then resolves with a verifiable me
 test("resolveDue refuses to resolve when exchanges disagree or are down", async () => {
   const chain = fakeChain();
   await new Keeper({ chain, getJson: fixtureFetcher() }).ensureRound("SOL", "5m", T - 280);
-  const dead = fixtureFetcher({ kraken: null, coinbase: null, bitstamp: null, okx: null, binance: null });
+  const dead = fixtureFetcher({ kraken: null, coinbase: null, bitstamp: null, kucoin: null, gate: null, cryptocom: null });
   const out = await new Keeper({ chain, getJson: dead }).resolveDue(T + 600);
   assert.equal(out[0].action, "waiting");
   assert.equal(chain.resolved.length, 0);

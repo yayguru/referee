@@ -41,29 +41,30 @@ test("price is the median of agreeing venues, from real recorded data", async ()
 });
 
 test("one venue down or garbage does not stop a price", async () => {
-  const a = await priceAt(fixtureFetcher({ okx: null, binance: { nope: 1 } }), "BTC", T);
+  const a = await priceAt(fixtureFetcher({ gate: null, cryptocom: { nope: 1 } }), "BTC", T);
   assert.equal(a.ok, true);
-  assert.equal(Object.keys(a.venues).length, 3);
-  assert.equal(a.answers.okx, null);
+  assert.equal(Object.keys(a.venues).length, 4);
+  assert.equal(a.answers.gate, null);
+  assert.equal(a.answers.cryptocom, null);
 });
 
 test("fewer than three venues means no price, never a guess", async () => {
-  const q = await priceAt(fixtureFetcher({ okx: null, binance: null, bitstamp: null }), "SOL", T);
+  const q = await priceAt(fixtureFetcher({ gate: null, cryptocom: null, bitstamp: null, kucoin: null }), "SOL", T);
   assert.equal(q.ok, false);
   assert.match(q.reason, /only 2 venues answered/);
 });
 
 test("an outlier venue is dropped, but cannot move the price", () => {
   const p = (s) => parseScaled(s);
-  const r = aggregate({ kraken: p("100"), coinbase: p("100.1"), bitstamp: p("99.9"), okx: p("100.05"), binance: p("140") });
+  const r = aggregate({ kraken: p("100"), coinbase: p("100.1"), bitstamp: p("99.9"), kucoin: p("100.05"), gate: p("140"), cryptocom: null });
   assert.equal(r.ok, true);
-  assert.deepEqual(r.dropped, ["binance"]);
+  assert.deepEqual(r.dropped, ["gate"]);
   assert.equal(r.price, medianScaled([p("100"), p("100.1"), p("99.9"), p("100.05")]));
 });
 
 test("disagreement with no majority means no price", () => {
   const p = (s) => parseScaled(s);
-  const r = aggregate({ kraken: p("100"), coinbase: p("120"), bitstamp: p("140"), okx: null, binance: null });
+  const r = aggregate({ kraken: p("100"), coinbase: p("120"), bitstamp: p("140"), kucoin: null, gate: null, cryptocom: null });
   assert.equal(r.ok, false);
 });
 
