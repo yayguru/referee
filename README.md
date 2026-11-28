@@ -49,8 +49,12 @@ npm run verify -- <market address>
 ## Tests, honestly
 
 * `npm test` runs offline (try it with the network off). It covers parsing each exchange's real response format, the median and outlier rules, "fewer than 3 venues means no price", name round trips, forged strike / flipped result / missing or tampered memo, safety caps, and the keeper state machine against an in-memory chain.
-* `npm run e2e:local` runs the **whole flow on a local `solana-test-validator` with the real pm-AMM program binary** and live exchange data: create round, two traders bet opposite ways, wait for the end, the keeper resolves with evidence, the independent verifier says *verified*, the winner is paid and the loser is not. It takes about 8 minutes because the shortest pm-AMM market is 5 minutes. Setup is in `scripts/e2e-local.mjs`.
+* `npm run e2e:local` runs the **whole flow on a local `solana-test-validator` with the real pm-AMM program binary** and live exchange data: create round, two traders bet opposite ways, wait for the end, the keeper resolves with evidence, the independent verifier says *verified*, the winner is paid and the loser is not. It takes about 8 minutes because the shortest pm-AMM market is 5 minutes. A recorded run is in [`docs/e2e-local-run.txt`](docs/e2e-local-run.txt); setup is in `scripts/e2e-local.mjs`.
 * `scripts/ui-check.mjs` loads the page in headless Chrome against `wrangler dev`, places a bet with a funded local wallet and prints what the page shows.
+
+## What the verifier caught while building it
+
+The first version read the candle of the minute that was still running. A round it created showed a strike of `70.4985` (median of four venues, one had not traded yet); a minute later the same rule gave `70.4900` (median of five). The page turned that round red by itself. The fix is in the rule above: only completed minutes are used, for the strike and for the result. The red round is still in the local test run's history; it is the reason the rule says "read it after that minute is over".
 
 ## Run it yourself
 
