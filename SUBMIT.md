@@ -1,7 +1,7 @@
 # Submission texts: Solana "Perps and Prediction Markets" hackathon
 
-Form: https://hackathons.solana.com/hackathons/perps-and-prediction-markets (submissions open 1 Dec 2026, close **5 Dec 2026 21:00 UTC = 22:00 Madrid/Warsaw**). Every field on the form is optional; fill all of them.
-Main track: $100,000 (1st $50k, 2nd $30k, 3rd $20k), judged by the Solana Foundation across every submission. Late submissions are rejected.
+Form: https://hackathons.solana.com/hackathons/perps-and-prediction-markets (submissions open 1 Dec 2026, close **8 Dec 2026 16:00 ET = 22:00 Madrid/Warsaw**). Every field on the form is optional; fill all of them.
+Main track: $50,000 (1st $9,900, 2nd $9,000, 3rd $8,500, 4th $8,000, 5th $7,500, 6th $7,100), judged by the Solana Foundation across every submission. Plus $1,000 PREDICT Spark bounty (investment, not a grant). Late submissions are rejected.
 
 ## Project name
 Referee

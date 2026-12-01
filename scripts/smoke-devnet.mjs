@@ -29,7 +29,7 @@ if (bal.sol < 0.3 || bal.usdc < 150) {
   log(`balance ${bal.sol.toFixed(4)} SOL, ${bal.usdc} mUSDC`);
 }
 const opened = await keeper.ensureRound(arg("--asset", "SOL"), arg("--duration", "5m"), await chain.nowTs());
-log("ensureRound:", JSON.stringify(opened));
+log("ensureRound:", JSON.stringify(opened, (_, v) => typeof v === "bigint" ? v.toString() : v));
 if (opened.action === "skipped") { log("NOT RUN: the keeper cannot open a round yet (see reason). Re-run once it is funded."); process.exit(3); }
 const pda = opened.pda ?? opened.round.pda;
 log(`https://explorer.solana.com/address/${pda}?cluster=devnet`);
